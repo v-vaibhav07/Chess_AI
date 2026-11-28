@@ -1,0 +1,113 @@
+
+# ============================================================
+# ChessDNA AI — Python Project Tooling Configuration
+# ============================================================
+#
+# Development environment:
+#   Python 3.11+
+#
+# Responsibilities:
+# - Pytest configuration
+# - Async test event-loop behavior
+# - Test discovery
+# - Static analysis conventions
+#
+# Runtime dependencies remain in requirements.txt.
+# ============================================================
+
+
+# ------------------------------------------------------------
+# Pytest
+# ------------------------------------------------------------
+
+[tool.pytest.ini_options]
+
+# Automatically discover tests from this directory.
+testpaths = [
+    "tests",
+]
+
+# Test naming conventions.
+python_files = [
+    "test_*.py",
+]
+
+python_classes = [
+    "Test*",
+]
+
+python_functions = [
+    "test_*",
+]
+
+# Explicit async test behavior.
+asyncio_mode = "strict"
+
+# Prevent pytest-asyncio's fixture loop-scope warning.
+asyncio_default_fixture_loop_scope = "function"
+
+asyncio_default_test_loop_scope = "function"
+
+# Show additional information about skipped, failed,
+# and unexpectedly passing tests.
+addopts = "-ra"
+
+# Keep warnings visible during development.
+# We do not suppress all warnings globally.
+
+
+# ------------------------------------------------------------
+# Ruff — Future Linting Configuration
+# ------------------------------------------------------------
+
+[tool.ruff]
+
+# Target the Python version used by ChessDNA AI.
+target-version = "py311"
+
+# Maximum preferred source line width.
+line-length = 88
+
+# Exclude generated files and virtual environments.
+extend-exclude = [
+    ".venv",
+    "alembic/versions",
+    ".pytest_cache",
+]
+
+
+# ------------------------------------------------------------
+# Ruff Lint Rules
+# ------------------------------------------------------------
+
+[tool.ruff.lint]
+
+select = [
+    "E4",
+    "E7",
+    "E9",
+    "F",
+    "I",
+    "B",
+]
+
+# Existing files will be cleaned incrementally
+# before Ruff is enforced in CI.
+
+
+# ------------------------------------------------------------
+# Ruff Formatting
+# ------------------------------------------------------------
+
+[tool.ruff.format]
+
+quote-style = "double"
+
+indent-style = "space"
+
+line-ending = "auto"
+
+
+# ============================================================
+# End of configuration
+# ============================================================

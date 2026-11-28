@@ -1,0 +1,141 @@
+
+# ============================================================
+# ChessDNA AI — Git Ignore Rules
+# ============================================================
+
+# ------------------------------------------------------------
+# Python virtual environments
+# ------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# ------------------------------------------------------------
+# Python cache and compiled files
+# ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ------------------------------------------------------------
+# Python packaging
+# ------------------------------------------------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ------------------------------------------------------------
+# Python testing and static analysis
+# ------------------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+.tox/
+.nox/
+.hypothesis/
+
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+junit.xml
+
+# ------------------------------------------------------------
+# Environment variables and secrets
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+*.pem
+*.p12
+*.pfx
+
+# Do not commit private keys or credentials.
+*service-account*.json
+*credentials.private*.json
+
+# ------------------------------------------------------------
+# Frontend dependencies and build files
+# ------------------------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+.next/
+.nuxt/
+.turbo/
+.vercel/
+
+*.tsbuildinfo
+coverage/
+
+# ------------------------------------------------------------
+# Logs
+# ------------------------------------------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ------------------------------------------------------------
+# Local database files
+# ------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# ------------------------------------------------------------
+# Chess analysis and generated artifacts
+# ------------------------------------------------------------
+backend/data/raw/
+backend/data/processed/
+backend/data/indexes/
+backend/storage/uploads/
+backend/storage/cache/
+backend/storage/exports/
+
+# PGN test fixtures are intentionally NOT ignored.
+# Small approved PGN fixtures may be committed for testing.
+
+# ------------------------------------------------------------
+# Machine learning outputs
+# ------------------------------------------------------------
+checkpoints/
+model_checkpoints/
+mlruns/
+wandb/
+
+# ------------------------------------------------------------
+# IDE and editor settings
+# ------------------------------------------------------------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+*.swp
+*.swo
+*~
+
+# ------------------------------------------------------------
+# Operating system files
+# ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ------------------------------------------------------------
+# Temporary files
+# ------------------------------------------------------------
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
